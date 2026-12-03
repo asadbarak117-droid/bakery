@@ -20,6 +20,8 @@ async function loadComponent(id, file) {
 async function initializePage() {
   await Promise.all([
     loadComponent("header", "header.html"),
+    loadComponent("home", "Home.html"),
+
     loadComponent("footer", "footer.html"),
   ]);
 
