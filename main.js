@@ -1,7 +1,10 @@
 async function loadComponent(id, file) {
   const element = document.getElementById(id);
 
-  if (!element || element.dataset.loaded === "true") return;
+  if (!element) {
+    console.error(`Element #${id} not found`);
+    return;
+  }
 
   try {
     const response = await fetch(file);
@@ -11,7 +14,6 @@ async function loadComponent(id, file) {
     }
 
     element.innerHTML = await response.text();
-    element.dataset.loaded = "true";
   } catch (error) {
     console.error(error);
   }
@@ -20,30 +22,29 @@ async function loadComponent(id, file) {
 async function initializePage() {
   await Promise.all([
     loadComponent("header", "header.html"),
-    loadComponent("home", "Home.html"),
-
+    loadComponent("home", "home-content.html"),
     loadComponent("footer", "footer.html"),
   ]);
 
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
 
-  if (!menuToggle || !navLinks) return;
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("show");
 
-  menuToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("show");
-
-    menuToggle.textContent = isOpen ? "×" : "☰";
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("show");
-      menuToggle.textContent = "☰";
-      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
-  });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
 }
 
 initializePage();
