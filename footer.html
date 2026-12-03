@@ -1,0 +1,96 @@
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <h2>Sweetora</h2>
+      <p>BAKERY & CAKES</p>
+      <span>Making every moment sweeter.</span>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="pages/products.html">Products</a>
+      <a href="pages/order.html">Orders</a>
+    </div>
+
+    <div class="footer-contact">
+      <h3>Contact Us</h3>
+      <p>Email: hello@sweetora.com</p>
+      <p>Location: Kabul, Afghanistan</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Sweetora Bakery. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: #805849;
+    color: #f1e5d8;
+    padding: 55px 8% 20px;
+    font-family: "DM Sans", sans-serif;
+  }
+
+  .footer-container {
+    max-width: 1120px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+  }
+
+  .footer-brand h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+    color: white;
+  }
+
+  .footer-brand p {
+    color: #f16b65;
+    letter-spacing: 3px;
+    font-size: 10px;
+    font-weight: bold;
+    margin: 5px 0 15px;
+  }
+
+  .footer-links,
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer h3 {
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .footer a,
+  .footer-contact p,
+  .footer-brand span {
+    color: #f1e5d8;
+    text-decoration: none;
+    font-size: 13px;
+  }
+
+  .footer a:hover {
+    color: #f16b65;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 40px;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 12px;
+  }
+
+  @media (max-width: 650px) {
+    .footer-container {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+  }
+</style>
